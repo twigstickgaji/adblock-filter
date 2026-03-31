@@ -1,0 +1,40 @@
+! Title: 개인용 필터
+! Version: 2026.03.29
+! Description: 개인용
+
+
+! Ads
+!base64
+! 1. 화면을 하얗게 지워버리는 난독화된 인라인 폭탄 스크립트(eval) 소스코드 단계에서 절제
+base64decode.org##^script[data-cfasync="false"]
+base64decode.org##^script:has-text(e.t()(e.t())
+base64decode.org##^script:has-text(var r, n, l)
+base64encode.org##^script[data-cfasync="false"]
+base64encode.org##^script:has-text(e.t()(e.t())
+base64encode.org##^script:has-text(var r, n, l)
+! 2. 보기 흉한 빈 광고 공간(회색 박스) 깔끔하게 제거
+base64decode.org##.img_header_box
+base64decode.org##.img_left_box
+base64decode.org##.img_right_top_box
+base64decode.org##.img_right_bottom_box
+base64decode.org##.img_corner_box
+base64encode.org##.img_header_box
+base64encode.org##.img_left_box
+base64encode.org##.img_right_box
+base64encode.org##.img_right_top_box
+base64encode.org##.img_right_bottom_box
+base64encode.org##.img_corner_box
+! 3. 혹시 모를 화면 가림막 안전장치
+base64decode.org#$#body, base64decode.org#$#html { visibility: visible !important; opacity: 1 !important; display: block !important; }
+base64encode.org#$#body, base64encode.org#$#html { visibility: visible !important; opacity: 1 !important; display: block !important; }
+
+
+!나무위키
+!나무위키 빈공간 제거
+namu.wiki##div:has(> div > iframe[id^="google_ads_iframe_"])
+!파워링크 및 분류 빈공간 제거
+namu.wiki##div:has(img[data-doc]:not([data-doc^="/"])):not(:has([id])), div:has(> div[id]:empty:only-child)
+!실검 검색창에 뜨게 하기
+namu.wiki#%#(function(){const w=768;const d=(o,p)=>{try{Object.defineProperty(o,p,{get:()=>w,configurable:true});}catch(e){}};d(window,'innerWidth');d(window,'outerWidth');d(screen,'width');d(screen,'availWidth');})();
+! 오른쪽 숨기기
+namu.wiki##div:has(> div:has(> a[href="/RecentChanges"]):has(> ul))
